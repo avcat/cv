@@ -12,8 +12,14 @@ export const work: WorkItem[] = [
     },
     position: 'Full-Stack Engineer',
     description: [
-      'Support and maintenance of existing sites on WordPress, Nuxt, Laravel, Bigcommerce, Strapi, Webflow',
-      'Created a WordPress site with custom builder',
+      'earthdate.org: new design; moved from Drupal on Cloudflare to WordPress on WP Engine (505 episodes migrated)',
+      'ACF block framework: [Custom Blocks](https://github.com/avcat/custom-blocks)',
+      'Audio player: [Custom Audio Player](https://github.com/avcat/custom-audio-player)',
+      'Circular slider: [Slider Circular](https://github.com/avcat/slider-circular)',
+      'Support and maintenance of sites on WordPress, Nuxt, Laravel, BigCommerce, Strapi, Webflow',
+    ],
+    sites: [
+      'https://www.earthdate.org/',
     ],
   },
 
