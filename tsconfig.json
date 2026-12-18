@@ -5,6 +5,7 @@
     "paths": {
       "@public/*": ["public/*"],
       "@components/*": ["src/components/*"],
+      "@data/*": ["src/data/*"],
       "@helpers/*": ["src/helpers/*"],
       "@icons/*": ["src/icons/*"],
       "@images/*": ["src/images/*"],

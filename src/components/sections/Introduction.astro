@@ -1,18 +1,21 @@
 ---
-interface Props {
-  data: any;
-}
 import image from '@public/av.jpg';
+import type { Profile } from '@data/types';
+
+interface Props {
+  data: Profile;
+}
+
 const { name, position } = Astro.props.data;
 ---
-<div class="print:mt-[4mm]">
+<div class="break-inside-avoid">
   <img
-    class="absolute top-[4mm] lg:top-[8mm] print:top-[10mm] right-[4mm] lg:right-[8mm] shadow-md print:shadow-none object-contain rounded-md hidden sm:block max-w-[140px] lg:max-w-full"
+    class="absolute top-[4mm] lg:top-[8mm] print:top-0 right-[4mm] lg:right-[8mm] print:right-0 shadow-md print:shadow-none object-contain rounded-md hidden sm:block max-w-[140px] lg:max-w-full"
     src={image.src}
-    alt="Arkadii Vodolazskyi"
+    alt={name}
     width={180}
     height={200}
-    loading='eager'
+    loading="eager"
   />
 
   <h2 class="text-center">

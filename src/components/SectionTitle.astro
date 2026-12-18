@@ -1,14 +1,14 @@
 ---
-import { slugifyTitle } from '@helpers/helpers.js';
+import { slugifyTitle } from '@helpers/helpers';
 
 interface Props {
-  title: string;
+  title?: string;
 }
 
 const { title } = Astro.props;
 ---
 {title && (
-  <h3 id={slugifyTitle(title)} class="mt-8">
+  <h3 id={slugifyTitle(title)} class="mt-8 break-after-avoid">
     {title}
   </h3>
 )}

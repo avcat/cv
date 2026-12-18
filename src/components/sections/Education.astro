@@ -1,9 +1,10 @@
 ---
 import Icon from '@components/Icon.astro';
 import SectionTitle from '@components/SectionTitle.astro';
+import type { EducationItem } from '@data/types';
 
 interface Props {
-  data: any;
+  data: EducationItem[];
   title?: string;
 }
 
@@ -13,14 +14,14 @@ const { data, title } = Astro.props;
 
 <div>
   {data.map(item => ( 
-    <div class="grid grid-cols-cv-work-mobile sm:grid-cols-cv-work mt-1 sm:mt-3">
+    <div class="grid grid-cols-cv-work-mobile sm:grid-cols-cv-work mt-1 sm:mt-3 break-inside-avoid">
       <time class="px-3 py-2 content-center bg-dimmed rounded-s-lg" datetime={item.date}>
         {item.date}
       </time>
 
       <div class="px-3 py-2 bg-dimmed rounded-e-lg">
         <h4>
-          <a href={item.university.url} target="_blank">
+          <a href={item.university.url} target="_blank" rel="noopener">
             {item.university.title}
           </a>
         </h4>
@@ -30,7 +31,7 @@ const { data, title } = Astro.props;
         <p>
           {item.specialty}
         </p>
-        <a class="mt-2 flex items-center gap-2" href={item.certificates.url} target="_blank">
+        <a class="mt-2 flex items-center gap-2" href={item.certificates.url} target="_blank" rel="noopener">
           See other certificates in
           <Icon name={item.certificates.icon} width="20" height="20" />
         </a>

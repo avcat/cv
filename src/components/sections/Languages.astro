@@ -1,8 +1,9 @@
 ---
 import SectionTitle from '@components/SectionTitle.astro';
+import type { Language } from '@data/types';
 
 interface Props {
-  data: any;
+  data: Language[];
   title?: string;
 }
 
@@ -12,7 +13,7 @@ const { data, title } = Astro.props;
 
 <div>
   {data.map(item => (
-    <div class="grid grid-cols-cv-work-mobile sm:grid-cols-cv-work mt-1 sm:mt-3 items-center">
+    <div class="grid grid-cols-cv-work-mobile sm:grid-cols-cv-work mt-1 sm:mt-3 items-center break-inside-avoid">
       <div class="px-3 py-2">
         {item.name}
       </div>
@@ -21,7 +22,7 @@ const { data, title } = Astro.props;
         {item.certificates.map(certificate => (
           <li>
             {certificate.url ? (
-              <a href={certificate.url} target="_blank">
+              <a href={certificate.url} target="_blank" rel="noopener">
                 {certificate.level}
               </a>
             ) : (

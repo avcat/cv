@@ -1,21 +1,35 @@
 ---
-import { slugifyTitle } from '@helpers/helpers.js';
+import { slugifyTitle } from '@helpers/helpers';
 
-const nav = [
-  'Contacts',
-  'Work Experience',
-  'Personal Projects',
-  'Education',
-  'Skills',
-  'Languages',
-];
+interface Props {
+  /** Section titles, in page order. */
+  titles: string[];
+}
+
+const { titles } = Astro.props;
 ---
-{nav && nav.length && (
-  <div class="navigation" data-js="highlightNav">
-    {nav.map(item => (
-      <a href={`#${slugifyTitle(item)}`}>
-        {item}
+{titles.length > 0 && (
+  <nav class="navigation" data-js="highlightNav" aria-label="Sections">
+    {titles.map(title => (
+      <a href={`#${slugifyTitle(title)}`}>
+        {title}
       </a>
     ))}
-  </div>
+  </nav>
 )}
+
+<script>
+  const highlightNav = document.querySelector('[data-js="highlightNav"]');
+
+  if (highlightNav) {
+    const anchors = Array.from(highlightNav.children);
+
+    highlightNav.addEventListener('click', e => {
+      anchors.forEach(anchor => anchor.classList.remove('active'));
+
+      if (e.target instanceof HTMLElement) {
+        e.target.classList.add('active');
+      }
+    });
+  }
+</script>

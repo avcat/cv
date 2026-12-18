@@ -1,9 +1,10 @@
 ---
 import SectionTitle from '@components/SectionTitle.astro';
-import { sanitizeUrl } from '@helpers/helpers.js';
+import { renderInline, sanitizeUrl } from '@helpers/helpers';
+import type { WorkItem } from '@data/types';
 
 interface Props {
-  data: any;
+  data: WorkItem[];
   title?: string;
 }
 
@@ -13,14 +14,14 @@ const { data, title } = Astro.props;
 
 <div>
   {data.map(item => (
-    <div class="grid grid-cols-cv-work-mobile sm:grid-cols-cv-work mt-1 sm:mt-3">
+    <div class="grid grid-cols-cv-work-mobile sm:grid-cols-cv-work mt-1 sm:mt-3 break-inside-avoid">
       <time class="px-3 py-2 content-center bg-dimmed rounded-s-lg" datetime={item.date}>
         {item.date}
       </time>
 
       <div class="px-3 py-2 bg-dimmed rounded-e-lg">
         <h4>
-          <a href={item.company.url} target="_blank">
+          <a href={item.company.url} target="_blank" rel="noopener">
             {item.company.title}
           </a>
         </h4>
@@ -30,8 +31,8 @@ const { data, title } = Astro.props;
       </div>
 
       <div class="description-column-1 flex flex-wrap gap-x-3 sm:block">
-        {item.sites && item.sites.map(site => (
-          <a class="block" href={site} target="_blank">
+        {item.sites?.map(site => (
+          <a class="block" href={site} target="_blank" rel="noopener">
             {sanitizeUrl(site)}
           </a>
         ))}
@@ -39,10 +40,8 @@ const { data, title } = Astro.props;
 
       <div class="description-column-2">
         <ul>
-          {item.description && item.description.filter(Boolean).map(item => (
-            <li>
-              {item}
-            </li>
+          {item.description?.filter(Boolean).map(line => (
+            <li set:html={renderInline(line)} />
           ))}
         </ul>
       </div>

@@ -1,36 +1,19 @@
 ---
 import LayoutMain from '@layouts/LayoutMain.astro';
+import Paper from '@layouts/Paper.astro';
 import Nav from '@components/sections/Nav.astro';
-import PageA4 from '@layouts/PageA4.astro';
 import Icon from '@components/Icon.astro';
-import { pages } from '@helpers/data.js';
+import { profile } from '@data/profile';
+import { renderedSections, navTitles } from '@data/sections';
+
+const description = `${profile.name}, ${profile.position}: CV with work experience, projects, education, skills and languages.`;
 ---
-<script>
-  document.addEventListener('DOMContentLoaded', () => {
-    const highlightNav = document.querySelector('[data-js="highlightNav"]');
+<LayoutMain title={profile.name} {description}>
+  <Nav titles={navTitles} />
 
-    if (!highlightNav) return;
-
-    const anchors = Array.from(highlightNav.children);
-
-    highlightNav.addEventListener('click', e => {
-      anchors.forEach(anchor => anchor.classList.remove('active'));
-
-      if (e.target instanceof HTMLElement) {
-        e.target.classList.add('active');
-      }
-    });
-  }, true);
-</script>
-
-<LayoutMain title="Arkadii Vodolazskyi">
-  <Nav />
-  
-  {pages && pages.length && (
-    <div class="print:py-0 font-Kanit text-sm-cv lg:text-base-cv font-light">
-      {pages.map(sections => <PageA4 {sections} />)}
-    </div>
-  )}
+  <main class="pb-20 print:pb-0 font-Kanit text-sm-cv lg:text-base-cv font-light">
+    <Paper sections={renderedSections} />
+  </main>
 
   <button 
     onclick="print()"

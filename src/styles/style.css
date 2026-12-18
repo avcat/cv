@@ -97,7 +97,7 @@
 }
 
 @utility hidden-pills {
-  @apply hidden md:flex;
+  @apply hidden md:flex print:flex;
 }
 
 @utility btn-print {
@@ -151,10 +151,14 @@
   20%, 80% { background-color: var(--color-blue-400); }
 }
 
+/*
+  Print: the single on-screen sheet (.paper) flows onto as many A4 pages as needed.
+  Entries carry break-inside-avoid and section titles break-after-avoid,
+  so the browser never splits an entry or leaves a title at the bottom of a page.
+*/
 @page {
-  size: A4 portrait;
-  margin: 0;
-  padding: 0;
+  size: A4;
+  margin: 10mm;
 }
 
 @media print {
@@ -170,5 +174,16 @@
   .navigation,
   .btn-print {
     display: none;
+  }
+
+  /* Unlayered, so it wins over the screen utilities on the element. */
+  .paper {
+    width: auto;
+    max-width: none;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+    border-radius: 0;
   }
 }

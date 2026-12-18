@@ -1,8 +1,9 @@
 ---
 import SectionTitle from '@components/SectionTitle.astro';
+import type { SkillGroup } from '@data/types';
 
 interface Props {
-  data: any;
+  data: SkillGroup[];
   title?: string;
 }
 
@@ -12,7 +13,7 @@ const { data, title } = Astro.props;
 
 <div>
   {data.map(item => (
-    <div class="grid grid-cols-cv-work-mobile sm:grid-cols-cv-work mt-1 sm:mt-3 items-center">
+    <div class="grid grid-cols-cv-work-mobile sm:grid-cols-cv-work mt-1 sm:mt-3 items-center break-inside-avoid">
       <div class="px-3 py-2">
         {item.domain}
       </div>

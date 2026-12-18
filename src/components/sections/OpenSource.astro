@@ -1,0 +1,15 @@
+---
+import SectionTitle from '@components/SectionTitle.astro';
+import ProjectEntries from '@components/ProjectEntries.astro';
+import type { ProjectItem } from '@data/types';
+
+interface Props {
+  data: ProjectItem[];
+  title?: string;
+}
+
+const { data, title } = Astro.props;
+---
+<SectionTitle {title} />
+
+<ProjectEntries items={data} />

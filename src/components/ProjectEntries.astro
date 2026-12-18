@@ -1,0 +1,56 @@
+---
+import Icon from '@components/Icon.astro';
+import { renderInline } from '@helpers/helpers';
+import type { ProjectItem } from '@data/types';
+
+interface Props {
+  items: ProjectItem[];
+}
+
+const { items } = Astro.props;
+---
+<div>
+  {items.map(item => (
+    <div class="grid grid-cols-cv-work-mobile sm:grid-cols-cv-work mt-1 sm:mt-3 break-inside-avoid">
+      <time class="px-3 py-3 content-center bg-dimmed rounded-s-lg" datetime={item.date}>
+        {item.date}
+      </time>
+
+      <div class="px-3 py-3 bg-dimmed rounded-e-lg flex items-center gap-2 justify-between">
+        <h4 class="shrink-0">
+          <a href={item.url} target="_blank" rel="noopener">
+            {item.title}
+          </a>
+        </h4>
+
+        <ul class="list-pills hidden-pills light justify-end">
+          {item.technologies?.map(technology => (
+            <li>
+              {technology}
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="px-3 py-3 flex items-center justify-center">
+        <a href={item.url} target="_blank" rel="noopener">
+          <Icon name={item.icon} width="27" height="27" />
+        </a>
+      </div>
+
+      <div class="px-3 py-3 text-balance">
+        <ul>
+          {item.description?.map(line => (
+            <li set:html={renderInline(line)} />
+          ))}
+        </ul>
+
+        {item.demo && (
+          <a class="mt-1 inline-block" href={item.demo} target="_blank" rel="noopener">
+            Live demo
+          </a>
+        )}
+      </div>
+    </div>
+  ))}
+</div>
