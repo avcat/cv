@@ -1,5 +1,28 @@
 @import "tailwindcss";
-@config "../../tailwind.config.mjs";
+
+/* Theme extensions (were tailwind.config.mjs). Each variable creates utilities:
+   --font-X → font-X, --text-X → text-X, --color-X → bg-X/text-X, --width-a4 → w-a4,
+   --height-a4 → h-a4/min-h-a4, --max-width-content → max-w-content,
+   --grid-template-columns-X → grid-cols-X. */
+@theme {
+  --font-Prompt: 'Prompt', sans-serif;
+  --font-Kanit: 'Kanit', sans-serif;
+
+  --text-sm-cv: 11pt;
+  --text-base-cv: 12pt;
+  --text-lg-cv: 14pt;
+
+  --color-dimmed: #eee;
+  --color-dimmed-o: #eeeeee80;
+  --color-dimmed-l: #f5f5f5;
+
+  --width-a4: 210mm;
+  --height-a4: 297mm;
+  --max-width-content: max-content;
+
+  --grid-template-columns-cv-work: minmax(0, 5.5cm) 1fr;
+  --grid-template-columns-cv-work-mobile: minmax(0, 3cm) 1fr;
+}
 
 @layer base {
   html {
