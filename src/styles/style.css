@@ -1,6 +1,5 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+@config "../../tailwind.config.mjs";
 
 @layer base {
   html {
@@ -50,103 +49,83 @@
   }
 }
 
-@layer utilities {
-  .tr {
-    @apply transition duration-300 ease-out
-  }
+@utility tr {
+  @apply transition duration-300 ease-out;
+}
 
-  .tr-link {
-    @apply text-blue-600 tr hover:text-blue-800;
-  }
+@utility tr-link {
+  @apply text-blue-600 tr hover:text-blue-800;
+}
 
-  .tr-svg {
-    @apply tr hover:scale-110;
-  }
+@utility tr-svg {
+  @apply tr hover:scale-110;
+}
 
-  .list-pills {
-    @apply list-none flex flex-wrap items-center gap-1.5 px-1 sm:px-3 pb-0 sm:pb-2 pt-2;
+@utility list-pills {
+  @apply list-none flex flex-wrap items-center gap-1.5 px-1 sm:px-3 pb-0 sm:pb-2 pt-2;
 
-    li {
-      @apply px-1.5 bg-dimmed rounded-lg shadow;
+  li {
+    @apply px-1.5 bg-dimmed rounded-lg shadow-sm;
 
-      .light & {
-        @apply bg-dimmed-l;
-      }
+    .light & {
+      @apply bg-dimmed-l;
     }
   }
+}
 
-  .hidden-pills {
-    @apply hidden md:flex;
-  }
+@utility hidden-pills {
+  @apply hidden md:flex;
+}
 
-  .btn-print {
-    @apply fixed z-50 bottom-3 left-[50%] translate-x-[-50%] tr bg-blue-600 hover:bg-blue-800 hover:hover:scale-110 text-xl text-slate-100 py-2.5 px-3 uppercase font-Prompt tracking-wider font-semibold shadow-slate-800 shadow-lg rounded-xl flex gap-2 items-center;
-  }
+@utility btn-print {
+  @apply fixed z-50 bottom-3 left-[50%] translate-x-[-50%] tr bg-blue-600 hover:bg-blue-800 hover:scale-110 text-xl text-slate-100 py-2.5 px-3 uppercase font-Prompt tracking-wider font-semibold shadow-slate-800 shadow-lg rounded-xl flex gap-2 items-center;
+}
 
-  .bg-grad-1 {
-    background-color: #0a3c6f;
-    background-image: linear-gradient(to bottom, #0a3c6f, #132157);
-  }
+@utility bg-grad-1 {
+  background-color: #0a3c6f;
+  background-image: linear-gradient(to bottom, #0a3c6f, #132157);
+}
 
-  .navigation {
-    @apply fixed left-0 top-[3mm] translate-x-2 translate-y-4 uppercase gap-2 justify-items-start hidden xl:grid;
+@utility navigation {
+  @apply fixed left-0 top-[3mm] translate-x-2 translate-y-4 uppercase gap-2 justify-items-start hidden xl:grid;
 
-    a {
-      @apply font-semibold px-1.5 text-white rounded;
+  a {
+    @apply font-semibold px-1.5 text-white rounded-sm;
 
-      &.active {
-        animation: highlightAnchor 1.5s 0.1s ease-out forwards;
-      }
+    &.active {
+      animation: highlightAnchor 1.5s 0.1s ease-out forwards;
     }
   }
+}
 
+@utility description-column-1 {
+  @apply px-1 sm:px-3 pb-0 sm:pb-2 pt-2 col-start-1 col-end-3 sm:col-start-1 sm:col-end-2;
+}
+
+@utility description-column-2 {
+  @apply px-1 sm:px-3 pb-0 sm:pb-2 pt-2 row-start-3 sm:row-start-2 col-start-1 col-end-3 sm:col-start-2 sm:col-end-3 leading-[1.4] sm:leading-[1.5];
+}
+
+@layer components {
   h3[id] {
     + div {
-      @apply rounded-lg outline outline-4 outline-offset-4 outline-transparent;
+      @apply rounded-lg outline-4 outline-offset-4 outline-transparent;
     }
 
     &:target + div {
       animation: highlight 1.5s 0.1s ease-out forwards;
     }
   }
-
-  .description-column-1 {
-    @apply px-1 sm:px-3 pb-0 sm:pb-2 pt-2 col-start-1 col-end-3 sm:col-start-1 sm:col-end-2;
-  }
-
-  .description-column-2 {
-    @apply px-1 sm:px-3 pb-0 sm:pb-2 pt-2 row-start-3 sm:row-start-2 col-start-1 col-end-3 sm:col-start-2 sm:col-end-3 leading-[1.4] sm:leading-[1.5];
-  }
 }
 
 @keyframes highlight {
-  0% {
-    @apply outline-transparent;
-  }
-  20% {
-    @apply outline-blue-400;
-  }
-  80% {
-    @apply outline-blue-400;
-  }
-  100% {
-    @apply outline-transparent;
-  }
+  0%, 100% { outline-color: transparent; }
+  20%, 80% { outline-color: var(--color-blue-400); }
 }
 
 @keyframes highlightAnchor {
-  0% {
-    @apply bg-transparent;
-  }
-  20% {
-    @apply bg-blue-400;
-  }
-  80% {
-    @apply bg-blue-400;
-  }
-  100% {
-    @apply bg-transparent;
-  }
+  0%, 100% { background-color: transparent; }
+  20%, 80% { background-color: var(--color-blue-400); }
 }
 
 @page {
