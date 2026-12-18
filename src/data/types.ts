@@ -45,6 +45,8 @@ export interface ProjectItem {
   description?: string[];
   /** Live demo URL, shown as an extra link. */
   demo?: string;
+  /** Preview card (imported image); replaces the icon when set. */
+  preview?: ImageMetadata;
 }
 
 export interface EducationItem {

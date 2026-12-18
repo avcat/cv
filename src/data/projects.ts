@@ -1,4 +1,7 @@
 import type { ProjectItem } from './types';
+import accesaPreview from '../assets/previews/accesa-weather.png';
+import literaryPreview from '../assets/previews/literary-note.png';
+import hshPreview from '../assets/previews/home-sweet-home.png';
 
 /**
  * `description` bullets accept inline links: `[text](https://url)`.
@@ -7,6 +10,7 @@ export const projects: ProjectItem[] = [
   {
     date: 'Apr 2023',
     title: 'Accesa Weather',
+    preview: accesaPreview,
     url: 'https://avcat.github.io/accesa-weather/',
     icon: 'github',
     technologies: [
@@ -22,6 +26,7 @@ export const projects: ProjectItem[] = [
   {
     date: 'Dec 2022',
     title: 'Literary Note',
+    preview: literaryPreview,
     url: 'https://lynote.netlify.app/blog',
     icon: 'literary-note',
     technologies: [
@@ -36,6 +41,7 @@ export const projects: ProjectItem[] = [
   {
     date: 'Nov 2021',
     title: 'Home Sweet Home',
+    preview: hshPreview,
     url: 'https://hsh.kiev.ua',
     icon: 'hsh',
     technologies: [
