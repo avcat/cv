@@ -10,7 +10,24 @@ import blocksPreview from '../assets/previews/custom-blocks.png';
  */
 export const openSource: ProjectItem[] = [
   {
-    date: 'Dec 2026',
+    date: 'Oct 2026',
+    title: 'Slider Circular',
+    preview: sliderPreview,
+    url: 'https://github.com/avcat/slider-circular',
+    demo: 'https://avcat.github.io/slider-circular/',
+    icon: 'github',
+    technologies: [
+      'JavaScript',
+      'CSS',
+    ],
+    description: [
+      'Dependency-free circular carousel: swipe, keyboard, dots, accessible',
+      'CDN / npm / ES module',
+    ],
+  },
+
+  {
+    date: 'Jul 2026',
     title: 'Custom Audio Player',
     preview: audioPlayerPreview,
     url: 'https://github.com/avcat/custom-audio-player',
@@ -23,23 +40,6 @@ export const openSource: ProjectItem[] = [
     ],
     description: [
       'Dependency-free <custom-audio-player>: transcript, downloads, analytics events',
-      'CDN / npm / ES module',
-    ],
-  },
-
-  {
-    date: 'Dec 2026',
-    title: 'Slider Circular',
-    preview: sliderPreview,
-    url: 'https://github.com/avcat/slider-circular',
-    demo: 'https://avcat.github.io/slider-circular/',
-    icon: 'github',
-    technologies: [
-      'JavaScript',
-      'CSS',
-    ],
-    description: [
-      'Dependency-free circular carousel: swipe, keyboard, dots, accessible',
       'CDN / npm / ES module',
     ],
   },
