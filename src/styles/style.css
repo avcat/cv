@@ -186,4 +186,14 @@
     box-shadow: none;
     border-radius: 0;
   }
+
+  /* Slightly tighter spacing on paper, so the CV fits on 3 A4 pages. */
+  .paper h3[id] {
+    margin-top: 1.25rem;
+  }
+
+  .paper .break-inside-avoid > .py-3 {
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
 }

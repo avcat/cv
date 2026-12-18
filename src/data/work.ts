@@ -31,9 +31,9 @@ export const work: WorkItem[] = [
     },
     position: 'PHP/WordPress Developer',
     description: [
-      'Created and maintained a big project on WordPress, Blade, Tailwind, lots of back-end functionality and integrations with different APIs',
-      'Created 20+ sites for American storage facilities with Codeigniter 3',
-      'Maintained 20+ WordPress environments on WPEngine',
+      'Built and maintained a large WordPress project: Blade, Tailwind, back-end features, API integrations',
+      'Built 20+ sites for US storage facilities on CodeIgniter 3',
+      'Maintained 20+ WordPress environments on WP Engine',
     ],
     sites: [
       'https://www.diamondleague.com/',
@@ -48,10 +48,9 @@ export const work: WorkItem[] = [
     },
     position: 'WordPress Developer',
     description: [
-      'Created CI/CD infrastructure for the legacy project: Git, CD on Github Actions, composer, vite',
-      'Created ACF Blocks plugin for the legacy project, that allows to use ACF Blocks in Git-friendly way',
-      'Added integrations, such as Google Search Console, Contact Form 7 with Apix and Pipedrive',
-      'Added functionality to track CF7 templates and configs in Git',
+      'CI/CD for a legacy project: Git, deploys on GitHub Actions, Composer, Vite',
+      'ACF Blocks plugin for Git-friendly block development',
+      'Integrations: Google Search Console, Contact Form 7 with Apix and Pipedrive; CF7 templates and configs tracked in Git',
     ],
     sites: [
       'https://boostylabs.com/',
@@ -66,10 +65,9 @@ export const work: WorkItem[] = [
     },
     position: 'PHP/WordPress Developer',
     description: [
-      'Wide maintenance of 8 corporate subdomains, implementation of new functionality, pages, plugin development',
-      'Implemented sorting of Case Studies and Testimonials based on user\'s location',
-      'Created a new content system, based on ACF Blocks',
-      'Improved legacy Content Builder',
+      'Maintained 8 corporate subdomains: new features, pages, plugins',
+      'Case Studies and Testimonials sorted by visitor location',
+      'New content system on ACF Blocks; improved the legacy Content Builder',
     ],
     sites: [
       'https://redwerk.com/',
@@ -86,10 +84,9 @@ export const work: WorkItem[] = [
     },
     position: 'WordPress Developer',
     description: [
-      'Created and maintained the whole front-end part of flormar.co.il',
-      'Site optimization and performance',
+      'Built and maintained the whole front-end of flormar.co.il',
+      'Site performance optimization',
       'Newsletter plugin and email development',
-      'Adding new features, fixing bugs',
     ],
     sites: [
       'https://flormar.co.il/',
@@ -105,9 +102,7 @@ export const work: WorkItem[] = [
     },
     position: 'Junior WordPress Developer',
     description: [
-      'Full WordPress site development from design to hosting',
-      'Adding functionality',
-      'Fixing bugs',
+      'Full WordPress sites from design to hosting',
     ],
     sites: [
       'https://beit-grand.odessa.ua/',

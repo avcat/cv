@@ -17,9 +17,9 @@ export const sections: Section[] = [
   { type: 'Contacts', title: 'Contacts', data: contacts },
   { type: 'Work', title: 'Work Experience', data: work },
   { type: 'OpenSource', title: 'Open Source', data: openSource },
+  { type: 'Skills', title: 'Skills', data: skills },
   { type: 'Projects', title: 'Personal Projects', data: projects },
   { type: 'Education', title: 'Education', data: education },
-  { type: 'Skills', title: 'Skills', data: skills },
   { type: 'Languages', title: 'Languages', data: languages },
 ];
 
