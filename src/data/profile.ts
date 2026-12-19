@@ -2,5 +2,5 @@ import type { Profile } from './types';
 
 export const profile: Profile = {
   name: 'Arkadii Vodolazskyi',
-  position: 'Fullstack Developer',
+  position: 'Full-Stack Developer',
 };
