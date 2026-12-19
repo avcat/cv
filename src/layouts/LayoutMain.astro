@@ -1,6 +1,7 @@
 ---
 import '@styles/style.css';
 import favicon from '@images/favicon.ico';
+import touchIcon from '@images/apple-touch-icon.png';
 
 interface Props {
   title: string;
@@ -13,7 +14,8 @@ const { title, description } = Astro.props;
 <html lang="en">
 	<head>
 		<meta charset="utf-8" />
-		<link rel="shortcut icon" href={favicon} type="image/x-icon">
+		<link rel="icon" href={favicon} sizes="16x16 32x32 48x48" type="image/x-icon">
+		<link rel="apple-touch-icon" href={touchIcon.src}>
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
 		<meta name="description" content={description} />
